@@ -1,0 +1,112 @@
+<%- include('partials/header') %>
+    <main class="main">
+        <div class="container">
+            <h1><i class="fas fa-shopping-cart"></i> Carrito de Compras</h1>
+            
+            <% if (cart.length === 0) { %>
+                <div class="cart-items" style="text-align: center; padding: 3rem;">
+                    <i class="fas fa-shopping-cart" style="font-size: 4rem; color: var(--gray); margin-bottom: 1rem;"></i>
+                    <h2 style="color: var(--secondary); margin-bottom: 1rem;">Tu carrito está vacío</h2>
+                    <p style="color: var(--secondary); margin-bottom: 2rem;">Agrega algunos productos increíbles de tecnología</p>
+                    <a href="/" class="btn btn-primary">
+                        <i class="fas fa-shopping-bag"></i> Continuar Comprando
+                    </a>
+                </div>
+            <% } else { %>
+                <div class="cart-container" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                    <!-- Items del carrito -->
+                    <div class="cart-items">
+                        <div class="cart-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h2>Productos en el Carrito</h2>
+                            <span class="cart-count-badge" style="background: var(--primary); color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.9rem;">
+                                <%= cartCount %> producto(s)
+                            </span>
+                        </div>
+                        
+                        <% cart.forEach(item => { %>
+                            <div class="cart-item" data-product-id="<%= item.id %>">
+                                <img src="<%= item.imagen || '/images/placeholder.jpg' %>" 
+                                     alt="<%= item.nombre %>" 
+                                     class="cart-item-image">
+                                
+                                <div class="cart-item-details">
+                                    <h3 class="cart-item-name"><%= item.nombre %></h3>
+                                    <div class="cart-item-price">$<%= item.precio.toFixed(2) %></div>
+                                </div>
+                                
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn decrease" type="button">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <input type="number" 
+                                           class="quantity-input" 
+                                           value="<%= item.quantity %>" 
+                                           min="1" 
+                                           max="10"
+                                           readonly>
+                                    <button class="quantity-btn increase" type="button">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="cart-item-total" style="font-weight: bold; color: var(--primary);">
+                                    $<%= (item.precio * item.quantity).toFixed(2) %>
+                                </div>
+                                
+                                <button class="btn btn-danger remove-from-cart" type="button">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        <% }); %>
+                    </div>
+
+                    <!-- Resumen del pedido -->
+                    <div class="cart-summary">
+                        <h2 style="margin-bottom: 1.5rem;">Resumen del Pedido</h2>
+                        
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span>$<%= total %></span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span>Envío:</span>
+                            <span style="color: var(--success);">Gratis</span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span>Impuestos (16%):</span>
+                            <span>$<%= (parseFloat(total) * 0.16).toFixed(2) %></span>
+                        </div>
+                        
+                        <div class="summary-row" style="border-bottom: 2px solid var(--dark); padding-bottom: 1rem;">
+                            <strong class="summary-total">Total:</strong>
+                            <strong class="summary-total">
+                            $<%= (parseFloat(total) * 1.16).toFixed(2) %>
+                            </strong>
+                        </div>
+
+                        <form action="/checkout" method="POST" style="margin-top: 2rem;">
+                            <button type="submit" class="btn btn-success btn-block">
+                                <i class="fas fa-credit-card"></i> Proceder al Pago
+                            </button>
+                        </form>
+
+                        <a href="/" class="btn btn-outline btn-block" style="margin-top: 1rem;">
+                            <i class="fas fa-arrow-left"></i> Continuar Comprando
+                        </a>
+
+                        <div style="margin-top: 2rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                            <h3 style="font-size: 0.9rem; color: var(--secondary); margin-bottom: 0.5rem;">
+                                <i class="fas fa-shield-alt"></i> Compra Segura
+                            </h3>
+                            <p style="font-size: 0.8rem; color: var(--secondary);">
+                                Tu información está protegida con encriptación SSL
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    </main>
+<%- include('partials/footer') %>

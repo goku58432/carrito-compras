@@ -1,0 +1,99 @@
+<%- include('partials/header') %>
+    <main class="main">
+        <div class="container">
+            <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 2rem;">
+                <h1>
+                    <i class="fas fa-file-invoice"></i> Detalle del Pedido #<%= order.id %>
+                </h1>
+                <a href="/profile" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Volver al Perfil
+                </a>
+            </div>
+
+            <div class="ticket">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <div>
+                        <h3 style="color: var(--dark); margin-bottom: 0.5rem;">Información del Pedido</h3>
+                        <p><strong>Número de Pedido:</strong> #<%= order.id %></p>
+                        <p><strong>Fecha:</strong> <%= new Date(order.fecha).toLocaleDateString('es-MX', { 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        }) %></p>
+                        <p><strong>Estado:</strong> <span style="color: var(--success);">Completado</span></p>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--dark); margin-bottom: 0.5rem;">Resumen</h3>
+                        <p><strong>Total Productos:</strong> <%= items.reduce((sum, item) => sum + item.cantidad, 0) %></p>
+                        <p><strong>Subtotal:</strong> $<%= parseFloat(order.total).toFixed(2) %></p>
+                        <p><strong>Total:</strong> $<%= (parseFloat(order.total) * 1.16).toFixed(2) %></p>
+                    </div>
+                </div>
+
+                <div class="ticket-items">
+                    <h3 style="color: var(--dark); margin-bottom: 1rem;">Productos del Pedido</h3>
+                    
+                    <div style="border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+                        <div style="display: grid; grid-template-columns: 50px 2fr 1fr 1fr 1fr; gap: 1rem; padding: 1rem; background: #f8fafc; font-weight: bold; border-bottom: 1px solid #e2e8f0; align-items: center;">
+                            <span></span>
+                            <span>Producto</span>
+                            <span style="text-align: center;">Cantidad</span>
+                            <span style="text-align: right;">Precio Unitario</span>
+                            <span style="text-align: right;">Subtotal</span>
+                        </div>
+                        
+                        <% items.forEach(item => { %>
+                            <div style="display: grid; grid-template-columns: 50px 2fr 1fr 1fr 1fr; gap: 1rem; padding: 1rem; border-bottom: 1px solid #e2e8f0; align-items: center;">
+                                <img src="<%= item.imagen || '/images/placeholder.jpg' %>" 
+                                     alt="<%= item.nombre %>" 
+                                     style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;">
+                                <div>
+                                    <strong><%= item.nombre %></strong>
+                                </div>
+                                <div style="text-align: center;">
+                                    <span style="background: var(--primary); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.9rem;">
+                                        <%= item.cantidad %>
+                                    </span>
+                                </div>
+                                <div style="text-align: right;">
+                                    $<%= parseFloat(item.precio).toFixed(2) %>
+                                </div>
+                                <div style="text-align: right; font-weight: bold; color: var(--primary);">
+                                    $<%= (parseFloat(item.precio) * item.cantidad).toFixed(2) %>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+
+                <div class="ticket-total">
+                    <div style="display: grid; grid-template-columns: 1fr auto; gap: 1rem; max-width: 300px; margin-left: auto;">
+                        <div style="text-align: right;">Subtotal:</div>
+                        <div style="text-align: right;">$<%= parseFloat(order.total).toFixed(2) %></div>
+                        
+                        <div style="text-align: right;">IVA (16%):</div>
+                        <div style="text-align: right;">$<%= (parseFloat(order.total) * 0.16).toFixed(2) %></div>
+                        
+                        <div style="text-align: right; font-weight: bold; border-top: 2px solid var(--dark); padding-top: 0.5rem; margin-top: 0.5rem;">
+                            Total:
+                        </div>
+                        <div style="text-align: right; font-weight: bold; border-top: 2px solid var(--dark); padding-top: 0.5rem; margin-top: 0.5rem; color: var(--primary);">
+                            $<%= (parseFloat(order.total) * 1.16).toFixed(2) %>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                    <a href="/ticket/<%= order.id %>/pdf" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-download"></i> Descargar PDF
+                    </a>
+                    <a href="/ticket/<%= order.id %>" class="btn btn-outline">
+                        <i class="fas fa-receipt"></i> Ver Ticket
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+<%- include('partials/footer') %>

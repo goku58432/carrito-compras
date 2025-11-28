@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+    <main class="main">
+        <div class="container">
+            <h1>Productos de Tecnología</h1>
+            <p>Descubre los mejores productos tecnológicos al mejor precio</p>
+            
+            <div class="products-grid">
+                <% products.forEach(product => { %>
+                    <div class="product-card">
+                        <img src="<%= product.imagen || '/images/placeholder.jpg' %>" 
+                             alt="<%= product.nombre %>" 
+                             class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name"><%= product.nombre %></h3>
+                            <p class="product-description"><%= product.descripcion %></p>
+                            <div class="product-price">$<%= product.precio.toFixed(2) %></div>
+                            <div class="product-stock">
+                                <i class="fas fa-box"></i> 
+                                <%= product.stock %> en stock
+                            </div>
+                            <% if (user) { %>
+                                <button class="btn btn-primary add-to-cart" 
+                                        data-product-id="<%= product.id %>">
+                                    <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                                </button>
+                            <% } else { %>
+                                <a href="/login" class="btn btn-outline btn-block">
+                                    <i class="fas fa-sign-in-alt"></i> Inicia sesión para comprar
+                                </a>
+                            <% } %>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+    </main>
+<%- include('partials/footer') %>

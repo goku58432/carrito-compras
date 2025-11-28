@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - TechStore</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">
+                    <i class="fas fa-laptop"></i> TechStore
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/"><i class="fas fa-home"></i> Inicio</a></li>
+                    <% if (user) { %>
+                        <li><a href="/cart">
+                            <i class="fas fa-shopping-cart"></i> Carrito
+                            <% if (cartCount > 0) { %>
+                                <span class="cart-count"><%= cartCount %></span>
+                            <% } %>
+                        </a></li>
+                        <li><a href="/profile"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                        <li>
+                            <form action="/logout" method="POST" style="display: inline;">
+                                <button type="submit" class="btn btn-outline btn-sm">
+                                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                                </button>
+                            </form>
+                        </li>
+                    <% } else { %>
+                        <li><a href="/login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                        <li><a href="/register"><i class="fas fa-user-plus"></i> Registrarse</a></li>
+                    <% } %>
+                </ul>
+            </nav>
+        </div>
+    </header>

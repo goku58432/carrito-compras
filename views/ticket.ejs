@@ -1,0 +1,109 @@
+<%- include('partials/header') %>
+    <main class="main">
+        <div class="container">
+            <div class="ticket">
+                <div class="ticket-header">
+                    <h1><i class="fas fa-receipt"></i> Ticket de Compra</h1>
+                    <p style="color: var(--secondary);">Gracias por tu compra en TechStore</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <div>
+                        <h3 style="color: var(--dark); margin-bottom: 0.5rem;">Información del Pedido</h3>
+                        <p><strong>Número de Pedido:</strong> #<%= order.id %></p>
+                        <p><strong>Fecha:</strong> <%= new Date(order.fecha).toLocaleDateString('es-MX', { 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        }) %></p>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--dark); margin-bottom: 0.5rem;">Información del Cliente</h3>
+                        <p><strong>Nombre:</strong> <%= order.usuario_nombre %></p>
+                        <p><strong>Email:</strong> <%= order.email %></p>
+                    </div>
+                </div>
+
+                <div class="ticket-items">
+                    <h3 style="color: var(--dark); margin-bottom: 1rem;">Productos Comprados</h3>
+                    
+                    <div style="border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+                        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 1rem; padding: 1rem; background: #f8fafc; font-weight: bold; border-bottom: 1px solid #e2e8f0;">
+                            <span>Producto</span>
+                            <span style="text-align: center;">Cantidad</span>
+                            <span style="text-align: right;">Precio Unitario</span>
+                            <span style="text-align: right;">Subtotal</span>
+                        </div>
+                        
+                        <% items.forEach(item => { %>
+                            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 1rem; padding: 1rem; border-bottom: 1px solid #e2e8f0; align-items: center;">
+                                <div>
+                                    <strong><%= item.nombre %></strong>
+                                </div>
+                                <div style="text-align: center;">
+                                    <span style="background: var(--primary); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.9rem;">
+                                        <%= item.cantidad %>
+                                    </span>
+                                </div>
+                                <div style="text-align: right;">
+                                    $<%= parseFloat(item.precio).toFixed(2) %>
+                                </div>
+                                <div style="text-align: right; font-weight: bold; color: var(--primary);">
+                                    $<%= (parseFloat(item.precio) * item.cantidad).toFixed(2) %>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+
+                <div class="ticket-total">
+                    <div style="display: grid; grid-template-columns: 1fr auto; gap: 1rem; max-width: 300px; margin-left: auto;">
+                        <div style="text-align: right;">Subtotal:</div>
+                        <div style="text-align: right;">$<%= parseFloat(order.total).toFixed(2) %></div>
+                        
+                        <div style="text-align: right;">IVA (16%):</div>
+                        <div style="text-align: right;">$<%= (parseFloat(order.total) * 0.16).toFixed(2) %></div>
+                        
+                        <div style="text-align: right; font-weight: bold; border-top: 2px solid var(--dark); padding-top: 0.5rem; margin-top: 0.5rem;">
+                            Total:
+                        </div>
+                        <div style="text-align: right; font-weight: bold; border-top: 2px solid var(--dark); padding-top: 0.5rem; margin-top: 0.5rem; color: var(--primary);">
+                            $<%= (parseFloat(order.total) * 1.16).toFixed(2) %>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem; padding: 2rem; background: #f8fafc; border-radius: 8px; text-align: center;">
+                    <h3 style="color: var(--success); margin-bottom: 1rem;">
+                        <i class="fas fa-check-circle"></i> ¡Compra Completada Exitosamente!
+                    </h3>
+                    <p style="color: var(--secondary); margin-bottom: 2rem;">
+                        Tu pedido ha sido procesado y está siendo preparado para el envío.
+                    </p>
+                    
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="/ticket/<%= order.id %>/pdf" class="btn btn-primary" target="_blank">
+                            <i class="fas fa-download"></i> Descargar PDF
+                        </a>
+                        <a href="/profile" class="btn btn-outline">
+                            <i class="fas fa-history"></i> Ver Historial
+                        </a>
+                        <a href="/" class="btn btn-outline">
+                            <i class="fas fa-shopping-bag"></i> Seguir Comprando
+                        </a>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 1rem; background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 6px;">
+                    <p style="color: #856404; margin: 0; font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> 
+                        <strong>Nota:</strong> Conserva este ticket como comprobante de tu compra. 
+                        Para cualquier duda o aclaración, contáctanos en soporte@techstore.com
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+<%- include('partials/footer') %>
